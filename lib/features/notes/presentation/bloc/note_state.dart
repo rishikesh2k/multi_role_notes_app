@@ -1,0 +1,37 @@
+import 'package:equatable/equatable.dart';
+import '../../domain/entities/note.dart';
+
+abstract class NoteState extends Equatable {
+  const NoteState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class NoteInitial extends NoteState {}
+
+class NoteLoading extends NoteState {}
+
+class NoteLoaded extends NoteState {
+  final List<Note> notes;
+  final bool syncSuccess;
+  final bool syncAttempted;
+
+  const NoteLoaded({
+    required this.notes,
+    this.syncSuccess = false,
+    this.syncAttempted = false,
+  });
+
+  @override
+  List<Object?> get props => [notes, syncSuccess, syncAttempted];
+}
+
+class NoteError extends NoteState {
+  final String message;
+
+  const NoteError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
